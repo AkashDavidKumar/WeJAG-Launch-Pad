@@ -7,26 +7,109 @@ const MOBILE_BG = './assets/launch-bg-mobile.webp';
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------------------------------------------------------------------------
-  // 1. Apply Responsive Dual-Image Sources
+  // 1. Apply Responsive Dual-Image Sources & Align Countdown Over 12:00 AM
   // ---------------------------------------------------------------------------
   const desktopSource = document.getElementById('bg-source-desktop');
   const mobileImg = document.getElementById('bg-img-mobile');
+  const countdownWrapper = document.getElementById('countdown-wrapper');
+
   if (desktopSource) desktopSource.setAttribute('srcset', DESKTOP_BG);
   if (mobileImg) mobileImg.setAttribute('src', MOBILE_BG);
 
+  function positionCountdownOverPoster() {
+    if (!countdownWrapper || !mobileImg) return;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const isDesktop = vw >= 768;
+
+    // Use loaded natural dimensions, or standard 16:9 / 9:16 fallbacks
+    const natW = mobileImg.naturalWidth || (isDesktop ? 1920 : 1080);
+    const natH = mobileImg.naturalHeight || (isDesktop ? 1080 : 1920);
+
+    const scale = Math.max(vw / natW, vh / natH);
+    const renderedW = natW * scale;
+    const renderedH = natH * scale;
+    const offsetX = (vw - renderedW) / 2;
+    const offsetY = (vh - renderedH) / 2;
+
+    // Exact center of the 12:00 AM pill in each poster
+    const targetYRatio = isDesktop ? 0.525 : 0.48;
+    const screenX = offsetX + 0.5 * renderedW;
+    const screenY = offsetY + targetYRatio * renderedH;
+
+    // Scale pill proportionally to match the poster's 12:00 AM pill size
+    const baseHeight = isDesktop ? 820 : 900;
+    const uiScale = Math.max(0.62, Math.min(1.35, renderedH / baseHeight));
+
+    countdownWrapper.style.left = `${screenX}px`;
+    countdownWrapper.style.top = `${screenY}px`;
+    countdownWrapper.style.transform = `translate(-50%, -50%) scale(${uiScale})`;
+  }
+
+  if (mobileImg) {
+    mobileImg.addEventListener('load', positionCountdownOverPoster);
+  }
+  window.addEventListener('resize', positionCountdownOverPoster);
+  positionCountdownOverPoster();
+
   // ---------------------------------------------------------------------------
-  // 2. Launch Button & Pre-filled Google Calendar Reminder Link
+  // 2. Midnight Countdown (12:00 AM IST) & Locked Launch Button
   // ---------------------------------------------------------------------------
+  const year = new Date().getFullYear();
+  // Target: Tonight 12:00 AM IST (Dec 25 00:00:00+05:30)
+  const launchTargetMs = new Date(`${year}-12-25T00:00:00+05:30`).getTime();
+
+  const countdownDisplay = document.getElementById('countdown-display');
   const launchBtn = document.getElementById('launch-btn');
+  const btnSubtitle = launchBtn ? launchBtn.querySelector('.btn-subtitle') : null;
+  const btnTitle = launchBtn ? launchBtn.querySelector('.btn-title') : null;
+
+  function updateLaunchState() {
+    const diffMs = launchTargetMs - Date.now();
+    const isUnlocked = diffMs <= 0;
+
+    if (launchBtn) {
+      launchBtn.disabled = !isUnlocked;
+      launchBtn.title = isUnlocked
+        ? 'Open WeJAG Technologies'
+        : 'Available after 12:00 AM IST tonight';
+    }
+
+    if (isUnlocked) {
+      if (countdownDisplay) {
+        countdownDisplay.textContent = 'WE ARE LIVE!';
+        countdownDisplay.classList.add('gold-countdown-live');
+      }
+      if (btnSubtitle) btnSubtitle.textContent = 'JOIN THE LAUNCH';
+      if (btnTitle) btnTitle.textContent = 'NOW!';
+      return;
+    }
+
+    const totalSec = Math.floor(diffMs / 1000);
+    const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+    const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+    const secs = String(totalSec % 60).padStart(2, '0');
+
+    if (countdownDisplay) {
+      countdownDisplay.textContent = `${hrs}:${mins}:${secs}`;
+      countdownDisplay.classList.remove('gold-countdown-live');
+    }
+    if (btnSubtitle) btnSubtitle.textContent = 'OPENS AT 12:00 AM';
+    if (btnTitle) btnTitle.textContent = 'TONIGHT';
+  }
+
+  updateLaunchState();
+  window.setInterval(updateLaunchState, 1000);
+
   if (launchBtn) {
     launchBtn.addEventListener('click', function () {
+      if (Date.now() < launchTargetMs) return;
       window.open(TARGET_SITE_URL, '_self');
     });
   }
 
   const reminderLink = document.getElementById('reminder-link');
   if (reminderLink) {
-    const year = new Date().getFullYear();
     // Dec 25, 12:00 AM IST (+05:30) = Dec 24, 18:30:00 UTC
     const startUtc = `${year}1224T183000Z`;
     const endUtc = `${year}1224T193000Z`;

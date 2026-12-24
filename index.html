@@ -36,6 +36,39 @@
       <!-- 2. Single Full-Screen Silent Canvas (Sky Crackers + Snowfall) -->
       <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
 
+      <!-- Poster-Styled Live Countdown Pill (Positioned Exactly Over Background 12:00 AM) -->
+      <div class="countdown-wrapper" id="countdown-wrapper" aria-live="polite">
+        <div class="countdown-bg-mask" aria-hidden="true"></div>
+        <div class="sparkle-dashes sparkle-left" aria-hidden="true">
+          <span class="dash dash-top"></span>
+          <span class="dash dash-mid"></span>
+          <span class="dash dash-bot"></span>
+        </div>
+
+        <div class="gold-time-pill" id="countdown-pill">
+          <svg
+            class="gold-clock-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9.5" />
+            <polyline points="12 6.5 12 12 15.5 14" />
+          </svg>
+          <span id="countdown-display" class="gold-countdown-text">00:00:00</span>
+        </div>
+
+        <div class="sparkle-dashes sparkle-right" aria-hidden="true">
+          <span class="dash dash-top"></span>
+          <span class="dash dash-mid"></span>
+          <span class="dash dash-bot"></span>
+        </div>
+      </div>
+
       <!-- 3. Coded Bottom Section (Over the Open Snowy Foreground) -->
       <main class="bottom-ui">
         <!-- A. Primary Launch Button -->
