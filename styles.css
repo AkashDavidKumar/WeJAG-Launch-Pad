@@ -1,0 +1,368 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-navy: #040d1e;
+  --gold: #ffd54f;
+  --gold-light: #ffe082;
+  --crimson-top: #d32f2f;
+  --crimson-bottom: #b71c1c;
+  --font-display: 'Montserrat', system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--bg-navy);
+  color: #ffffff;
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.page-wrapper {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-navy);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* 1. Responsive Dual-Image Background Layer */
+.bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bg-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bg-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+}
+
+.bottom-gradient-fade {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 26%;
+  background: linear-gradient(
+    to top,
+    rgba(4, 13, 30, 0.9) 0%,
+    rgba(4, 13, 30, 0.4) 55%,
+    transparent 100%
+  );
+}
+
+/* 2. Single Full-Screen Silent Canvas */
+.fx-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 3. Coded Bottom Section */
+.bottom-ui {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 0 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* A. Primary Launch Button */
+.launch-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 2px solid var(--gold);
+  padding: 0.75rem 1.75rem;
+  background: linear-gradient(180deg, var(--crimson-top) 0%, var(--crimson-bottom) 100%);
+  box-shadow: 0 0 25px rgba(255, 160, 0, 0.65);
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.launch-btn:hover {
+  transform: scale(1.03);
+}
+
+.launch-btn:active {
+  transform: scale(0.99);
+}
+
+.shine-sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  pointer-events: none;
+  animation: shine-sweep 4s ease-in-out infinite;
+}
+
+.btn-rocket {
+  display: flex;
+  align-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: #ffffff;
+  transform: rotate(-12deg);
+}
+
+.btn-rocket svg {
+  width: 100%;
+  height: 100%;
+}
+
+.btn-divider {
+  width: 1.5px;
+  height: 2rem;
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.btn-text-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.btn-subtitle {
+  font-size: 0.7rem;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.btn-title {
+  margin-top: 0.15rem;
+  font-size: 1.5rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.btn-pointer {
+  display: flex;
+  align-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: #ffffff;
+  animation: pointer-nudge 1.5s ease-in-out infinite;
+}
+
+.btn-pointer svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* B. Reminder Banner */
+.reminder-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--gold);
+  padding: 0.38rem 1.25rem;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(255, 213, 79, 0.4);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.reminder-strip:hover {
+  transform: scale(1.03);
+  background-color: var(--gold-light);
+}
+
+.bell-icon {
+  display: flex;
+  align-items: center;
+  width: 1rem;
+  height: 1rem;
+  color: var(--crimson-top);
+  animation: bell-ring 3.5s ease-in-out infinite;
+}
+
+.bell-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.reminder-text {
+  font-size: 0.75rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bg-navy);
+}
+
+/* C. Bottom 3-Column Feature Strip (hidden on mobile, shown on md+) */
+.feature-strip {
+  display: none;
+  width: 100%;
+  max-width: 48rem;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(4, 13, 30, 0.72);
+  padding: 0.75rem 1rem;
+  backdrop-filter: blur(10px);
+}
+
+.feature-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0 0.75rem;
+}
+
+.feature-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+.feature-text {
+  text-align: left;
+  line-height: 1.25;
+}
+
+.feature-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.feature-sub {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+/* Animations */
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  45%,
+  100% {
+    transform: translateX(320%) skewX(-22deg);
+  }
+}
+
+@keyframes pointer-nudge {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-3px, -3px);
+  }
+}
+
+@keyframes bell-ring {
+  0%,
+  65%,
+  100% {
+    transform: rotate(0deg);
+  }
+  72% {
+    transform: rotate(-10deg);
+  }
+  79% {
+    transform: rotate(10deg);
+  }
+  86% {
+    transform: rotate(-8deg);
+  }
+  93% {
+    transform: rotate(8deg);
+  }
+}
+
+/* Tablet & Desktop (md: 768px+) */
+@media (min-width: 768px) {
+  .launch-btn {
+    padding: 0.85rem 2.25rem;
+    gap: 1.1rem;
+  }
+
+  .btn-subtitle {
+    font-size: 0.75rem;
+  }
+
+  .btn-title {
+    font-size: 1.75rem;
+  }
+
+  .reminder-text {
+    font-size: 0.82rem;
+  }
+
+  .feature-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .feature-col-bordered {
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .feature-title {
+    font-size: 0.85rem;
+  }
+
+  .feature-sub {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shine-sweep,
+  .btn-pointer,
+  .bell-icon {
+    animation: none !important;
+  }
+}

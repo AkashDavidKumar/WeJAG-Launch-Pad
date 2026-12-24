@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Montserrat', system-ui, -apple-system, sans-serif;
+    --font-script: 'Great Vibes', cursive;
+    --font-mono: 'Space Grotesk', monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-display);
+    background-color: #020b1f;
+    color: #ffffff;
+    min-height: 100%;
+    scroll-behavior: smooth;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-tech {
+  font-family: var(--font-mono);
+}
+
+@keyframes pulse-ring {
+  0%, 100% {
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(1);
+    filter: drop-shadow(0 0 22px rgba(0, 229, 255, 0.7));
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.018);
+    filter: drop-shadow(0 0 38px rgba(0, 229, 255, 0.95));
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  45%, 100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+@keyframes cloth-breathe {
+  0%, 100% {
+    transform: scaleY(1) translateY(0px);
+  }
+  50% {
+    transform: scaleY(1.015) translateY(-2px);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 4.5s ease-in-out infinite;
+}
+
+.animate-shine-sweep {
+  animation: shine-sweep 4s ease-in-out infinite;
+}
+
+.animate-cloth-breathe {
+  animation: cloth-breathe 4.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-ring,
+  .animate-shine-sweep,
+  .animate-cloth-breathe {
+    animation: none !important;
+  }
+}
